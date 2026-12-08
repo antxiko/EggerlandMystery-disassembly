@@ -7,8 +7,10 @@ along their row or chase.
 
 [![](imagenes/titulo_x2.png)](imagenes/titulo.png)
 
-The title screen, drawn by the cartridge on our emulator and identical to openMSX's VRAM at the same point of the
-program (`tools/coteja_pantallas.py`). Small pictures are shown doubled and link to the real-size one.
+The title screen. Like every picture on this site, it is drawn by our own code from the ROM
+(`tools/pinta_pantallas.py`, which follows `graficos_titulo`, 0xB38E, and `pantalla_titulo`, 0xB3CA: their characters,
+RLE screen and text), not captured; the cartridge running on our emulator and openMSX are only used to check it, with 0
+different pixels (`make coteja-pantallas-rom`). Small pictures are shown doubled and link to the real-size one.
 
 ## The menu
 

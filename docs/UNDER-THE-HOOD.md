@@ -95,7 +95,9 @@ sprite drawings and the 16 characters 0xF0-0xFF go through the first one.
 | `tools/pinta_ronda.py` | the rounds drawn from the ROM, with the game's own steps (no emulator) |
 | `tools/coteja_rondas.py`, `tests/test_rondas.py` | those rounds against the running cartridge: name table and pixels |
 | `tools/musica.py`, `tools/motor_musica.py` | the music, played by the cartridge's engine, and the MP3 |
-| `tools/coteja_pantallas.py`, `tools/omsx_pantallas.tcl` | the screens against openMSX's VRAM |
+| `tools/pinta_pantallas.py` | the other eleven screens (title, menu, passwords, GAME OVER, editor) drawn from the ROM |
+| `tools/coteja_pantallas_rom.py`, `tests/test_pantallas.py` | those screens against the running cartridge: VRAM and pixels |
+| `tools/coteja_pantallas.py`, `tools/omsx_pantallas.tcl` | the same screens against openMSX's VRAM |
 | `tools/coteja_demo.py`, `tools/omsx_demo.tcl` | the demo against openMSX, turn by turn |
 | `tools/coteja_psg.py`, `tools/omsx_psg.tcl` | the music against openMSX's PSG |
 | `tests/test_formatos.py` | each decoder against what the running cartridge leaves in VRAM and RAM |

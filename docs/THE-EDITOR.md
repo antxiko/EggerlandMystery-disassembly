@@ -29,8 +29,9 @@ one (bridge, arrow turn or block) and after which heart; the number cannot go be
 
 [![](imagenes/editor_cast_x2.png)](imagenes/editor_cast.png) [![](imagenes/editor_power_x2.png)](imagenes/editor_power.png) [![](imagenes/editor_filer_x2.png)](imagenes/editor_filer.png)
 
-The three panels after pressing SELECT, on our emulator; the same in openMSX's VRAM (only the colour of the
-cursor changes: it cycles every frame, `editor_parpadeo`, 0x999E).
+The three panels after pressing SELECT, drawn from the ROM by `tools/pinta_pantallas.py` and checked against the
+cartridge with 0 different pixels. The two cursors are drawn in their first colour: in the game it cycles every
+frame (`editor_parpadeo`, 0x999E).
 
 ## The limits
 

@@ -3,11 +3,11 @@
 
   rondas    las 105 rondas y las 10 salas BONUS distintas, DIBUJADAS desde la ROM por tools/pinta_ronda.py
             (sin emulador); tools/coteja_rondas.py comprueba que salen iguales a las del cartucho ejecutado
-  claves    la pantalla de la clave tras la sala 1 y la de la palabra especial (cartucho ejecutado)
-  pantallas el titulo, el menu, la clave, la ronda elegida, el editor y GAME OVER
+  pantallas el titulo, el menu, la clave, la ronda elegida, GAME OVER, el editor, la clave tras la sala y
+            la palabra especial, DIBUJADAS desde la ROM por tools/pinta_pantallas.py (sin emulador)
   demo      GIF de la demostracion de fabrica (0x4206, ronda 86), jugada por el cartucho
 
-Uso: imagenes.py rondas|claves|pantallas|sprites|demo|todo <carpeta>
+Uso: imagenes.py rondas|pantallas|sprites|demo|todo <carpeta>
 """
 import json
 import os
@@ -61,68 +61,18 @@ def rondas(carpeta, hasta=105):
     return 0
 
 
-def fotos_de_la_clave(carpeta):
-    """La pantalla de la clave tras la sala BONUS 1 y la de la palabra especial tras la ronda 100,
-    del cartucho ejecutado (el mismo recorrido que tools/coteja_rondas.py)."""
-    import coteja_rondas
-
-    def en_clave(g, que):
-        if que == "sala 1":
-            foto(g).save(os.path.join(carpeta, "clave_tras_sala.png"))
-        if que == "palabra":
-            foto(g).save(os.path.join(carpeta, "palabra_especial.png"))
-    coteja_rondas.recorre(lambda g, n, s: None, 105, en_clave)
-    return 0
-
-
 def pantallas(carpeta):
-    """Devuelve {nombre: (vram, registros)} para el cotejo con openMSX (tools/coteja_pantallas.py)."""
+    """Las pantallas fijas DIBUJADAS desde la ROM (tools/pinta_pantallas.py, sin emulador; las coteja
+    tools/coteja_pantallas_rom.py con el cartucho ejecutado y tools/coteja_pantallas.py con openMSX).
+    Devuelve {nombre: (vram, registros)}."""
+    import pinta_pantallas
     os.makedirs(carpeta, exist_ok=True)
     vistas = {}
-
-    def guarda(g, nombre, esperar=20):
-        g.cuadros(esperar)
-        foto(g).save(os.path.join(carpeta, nombre))
-        vistas[nombre[:-4]] = (bytes(g.vdp.vram), bytes(g.vdp.regs))
-        print(nombre, g.cuadro)
-
-    # titulo, menu, clave y eleccion de ronda (TYPE A)
-    g = Juego()
-    g.arranca()
-    guion.suelta(g, 30)
-    assert g.hasta_pc(0xB30C) == 0xB30C
-    guarda(g, "titulo.png", 0)
-    pulsa(g, ["espacio"]); g.cuadros(3); guion.suelta(g)
-    assert g.hasta_pc(guion.MENU) == guion.MENU
-    guarda(g, "menu.png", 0)
-    guion.boton_en(g, guion.MENU)
-    assert g.hasta_pc(guion.CLAVE) == guion.CLAVE
-    guarda(g, "clave.png", 0)
-    for _ in range(5):
-        guion.boton_en(g, guion.CLAVE)
-    assert g.hasta_pc(guion.RONDA) == guion.RONDA
-    guarda(g, "elige_ronda.png", 0)
-    # GAME OVER: la ultima vida
-    guion.boton_en(g, guion.RONDA)
-    assert g.hasta_pc(0x4277) == 0x4277
-    g.mem[0xC811] = 1
-    g.mem[0xD210] = 1
-    assert g.hasta_pc(0xAF35, 3000) == 0xAF35
-    guarda(g, "game_over.png", 30)
-    # el editor (CONSTRUCTION)
-    g = Juego()
-    g.arranca()
-    guion.suelta(g, 30)
-    assert g.hasta_pc(0xB30C) == 0xB30C
-    pulsa(g, ["espacio"]); g.cuadros(3); guion.suelta(g)
-    guion.palanca_en(g, guion.MENU, "abajo")
-    guion.palanca_en(g, guion.MENU, "abajo")
-    guion.boton_en(g, guion.MENU)
-    assert g.hasta_pc(0x988E) == 0x988E
-    guarda(g, "editor.png", 10)
-    for nombre in ("editor_cast.png", "editor_power.png", "editor_filer.png"):
-        g.buffer.append(0x18)                    # SELECT: la opcion siguiente (0xD90F)
-        guarda(g, nombre, 15)
+    for nombre, hacer in pinta_pantallas.PANTALLAS.items():
+        v = hacer()
+        v.imagen().save(os.path.join(carpeta, nombre + ".png"))
+        vistas[nombre] = (bytes(v), pinta_pantallas.REGS)
+    print("pantallas", len(vistas))
     return vistas
 
 
@@ -272,8 +222,6 @@ def main(argv):
     que, carpeta = argv[0], argv[1]
     if que in ("rondas", "todo"):
         rondas(os.path.join(carpeta, "rondas"), int(argv[2]) if len(argv) > 2 else 105)
-    if que in ("claves", "todo"):
-        fotos_de_la_clave(carpeta)
     if que in ("pantallas", "todo"):
         pantallas(carpeta)
         tiras_claves(carpeta)

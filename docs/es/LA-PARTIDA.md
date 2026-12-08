@@ -7,9 +7,11 @@ tocarlos, miran a lo largo de su fila o persiguen.
 
 [![](../imagenes/titulo_x2.png)](../imagenes/titulo.png)
 
-La pantalla de título, pintada por el cartucho en nuestro emulador e idéntica a la VRAM de openMSX en el mismo
-punto del programa (`tools/coteja_pantallas.py`). Las imágenes pequeñas se enseñan al doble y enlazan a la de
-tamaño real.
+La pantalla de título. Como todas las imágenes de esta web, la dibuja nuestro propio código desde la ROM
+(`tools/pinta_pantallas.py`, que sigue `graficos_titulo`, 0xB38E, y `pantalla_titulo`, 0xB3CA: sus caracteres,
+la pantalla RLE y el texto), no es una captura; el cartucho en nuestro emulador y openMSX solo sirven para
+cotejarla, con 0 píxeles distintos (`make coteja-pantallas-rom`). Las imágenes pequeñas se enseñan al doble y
+enlazan a la de tamaño real.
 
 ## El menú
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Las pantallas fijas de tools/imagenes.py contra los volcados de openMSX de tools/omsx_pantallas.tcl.
+"""Las pantallas fijas dibujadas desde la ROM (tools/pinta_pantallas.py, via tools/imagenes.py) contra los volcados de openMSX de tools/omsx_pantallas.tcl.
 
 Compara la tabla de nombres, patrones y colores, los registros del VDP y los sprites que se ven (Y, X y dibujo;
 el color no, que en el editor rota cada cuadro). Lo unico distinto que queda es el color del caracter 1 (el

@@ -30,8 +30,9 @@ que hay en la ronda (`ajusta_marcas`, 0xA21C). FILER guarda y carga. ROUND elige
 
 [![](../imagenes/editor_cast_x2.png)](../imagenes/editor_cast.png) [![](../imagenes/editor_power_x2.png)](../imagenes/editor_power.png) [![](../imagenes/editor_filer_x2.png)](../imagenes/editor_filer.png)
 
-Los tres paneles tras pulsar SELECT, en nuestro emulador; igual en la VRAM de openMSX (solo cambia el color del
-cursor, que rota cada cuadro, `editor_parpadeo`, 0x999E).
+Los tres paneles tras pulsar SELECT, dibujados desde la ROM por `tools/pinta_pantallas.py` y cotejados con el
+cartucho, con 0 píxeles distintos. Los dos cursores van en su primer color: en el juego rota cada cuadro
+(`editor_parpadeo`, 0x999E).
 
 ## Los límites
 
