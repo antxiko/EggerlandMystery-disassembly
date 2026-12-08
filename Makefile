@@ -97,6 +97,11 @@ PYIMG ?= /c/Users/Antxiko/AppData/Local/Programs/Python/Python313/python.exe
 imagenes: $(ROM)
 	$(PYIMG) tools/imagenes.py todo docs/imagenes
 
+# Las rondas de la web salen de la ROM (tools/pinta_ronda.py); esto las coteja con el cartucho
+# ejecutado, las 105 y las 10 salas BONUS: tabla de nombres y pixeles.
+coteja-rondas: $(ROM)
+	$(PYIMG) tools/coteja_rondas.py
+
 # Las musicas, tocadas por el motor del cartucho (MP3 con lameenc).
 musica: $(ROM)
 	$(PYIMG) tools/musica.py todas docs/audio
@@ -113,4 +118,4 @@ web:
 	$(JEKYLL) build -s docs -d $(WORK)/_site
 	python3 tools/check_enlaces.py $(WORK)/_site
 
-.PHONY: imagenes musica web
+.PHONY: imagenes coteja-rondas musica web

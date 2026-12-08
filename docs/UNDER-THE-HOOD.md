@@ -92,6 +92,8 @@ sprite drawings and the 16 characters 0xF0-0xFF go through the first one.
 | `tools/guion.py` | from the title to a game, following the program's own waiting loops |
 | `tools/egg_formatos.py` | the decoders: graphics, rounds, passwords and special word |
 | `tools/imagenes.py` | every picture and GIF of this site |
+| `tools/pinta_ronda.py` | the rounds drawn from the ROM, with the game's own steps (no emulator) |
+| `tools/coteja_rondas.py`, `tests/test_rondas.py` | those rounds against the running cartridge: name table and pixels |
 | `tools/musica.py`, `tools/motor_musica.py` | the music, played by the cartridge's engine, and the MP3 |
 | `tools/coteja_pantallas.py`, `tools/omsx_pantallas.tcl` | the screens against openMSX's VRAM |
 | `tools/coteja_demo.py`, `tools/omsx_demo.tcl` | the demo against openMSX, turn by turn |

@@ -92,6 +92,8 @@ colores, el título y las pantallas de la clave y del game over usan un RLE tamb
 | `tools/guion.py` | del título a una partida, siguiendo los bucles de espera del propio programa |
 | `tools/egg_formatos.py` | los decodificadores: gráficos, rondas, claves y palabra especial |
 | `tools/imagenes.py` | todas las imágenes y GIF de esta web |
+| `tools/pinta_ronda.py` | las rondas dibujadas desde la ROM, con los pasos del propio juego (sin emulador) |
+| `tools/coteja_rondas.py`, `tests/test_rondas.py` | esas rondas contra el cartucho ejecutado: tabla de nombres y píxeles |
 | `tools/musica.py`, `tools/motor_musica.py` | la música, tocada por el motor del cartucho, y el MP3 |
 | `tools/coteja_pantallas.py`, `tools/omsx_pantallas.tcl` | las pantallas contra la VRAM de openMSX |
 | `tools/coteja_demo.py`, `tools/omsx_demo.tcl` | la demostración contra openMSX, vuelta a vuelta |

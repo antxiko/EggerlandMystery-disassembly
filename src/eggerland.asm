@@ -5848,7 +5848,7 @@ L_68E4:
 
 ; ----------------------------------------------------------------------
 ; DATOS sentidos_dragon: El sentido de salida segun los bits 2-3 de la pieza:
-;   5, 1, 7, 3
+;   3 (derecha), 7 (izquierda), 5 (abajo), 1 (arriba)
 ;   0x68f9..0x68fd  (4 bytes)
 DATA_sentidos_dragon:
 	defb 003h,007h,005h,001h	; 68f9

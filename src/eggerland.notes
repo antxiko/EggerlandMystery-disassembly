@@ -330,7 +330,7 @@ L 0x67E8 casilla_capa1  Un sitio de la capa 1: pinta lo que haya; 0xE8 apunta un
 L 0x680F casilla_capa2  Un sitio de la capa 2: huevos, corazones (0xEC/0x78 cuentan en 0xD1F2), agua, enemigos (0x60-0x6F)
 L 0x68CD apunta_salida  Guarda la posicion de trabajo (0xD269) en la entrada A de la tabla HL (2 bytes)
 L 0x68DC apunta_salida3  Igual con entradas de 3 bytes, mas el sentido (0x68F9) segun la pieza
-D 0x68F9 0x68FD sentidos_dragon  El sentido de salida segun los bits 2-3 de la pieza: 5, 1, 7, 3
+D 0x68F9 0x68FD sentidos_dragon  El sentido de salida segun los bits 2-3 de la pieza: 3 (derecha), 7 (izquierda), 5 (abajo), 1 (arriba)
 L 0x68FD pinta_en_sitio  Pinta la pieza C en la casilla de trabajo (0xD269)
 L 0x690F siguiente_sitio  La casilla de trabajo avanza una columna (H + 4); pasada la 11, a la fila siguiente (las rondas van por filas)
 L 0x693C sitio_agua  Agua con el sentido de corriente (0x6967) guardado en las dos capas de 0xCE1E

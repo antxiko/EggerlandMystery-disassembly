@@ -1,11 +1,14 @@
 # The rounds
 
-There are 105 rounds and 10 BONUS rooms. Each picture is the cartridge's own screen at the start of the round,
-drawn by our emulator, at real size (256 x 192). To get them, the game is played through from round 1: in each
-round the "round cleared" flag (`0xD25B`) is set and the cartridge goes on by itself to the next one, to the BONUS
-room after every fifth, and to the password screen after each room; the special word is entered on its screen to
-reach round 101 (`tools/imagenes.py`). At every round, the 121 squares the cartridge unpacks (0xA824) are checked
-against the decoder `tools/egg_formatos.py`.
+There are 105 rounds and 10 BONUS rooms. Each picture is the screen at the start of the round, at real size
+(256 x 192), **drawn from the ROM**: `tools/pinta_ronda.py` reads the round's bytes and builds the screen the way
+the game's own code does (next section), with the cartridge's tiles, colours and sprites. No emulator draws them.
+
+To check them, `tools/coteja_rondas.py` (`make coteja-rondas`) plays the cartridge through from round 1 on our
+emulator: in each round the "round cleared" flag (`0xD25B`) is set and the cartridge goes on by itself to the next
+one, to the BONUS room after every fifth and to the password screen after each room; the special word is entered
+to reach round 101. In the first frame of every round, its name table (32 x 24) and the 256 x 192 picture are
+compared with ours: **the 105 rounds and the 10 rooms come out the same, not one tile or pixel apart**.
 
 ## How a round is stored
 
@@ -15,6 +18,28 @@ byte (bit 7: the squares go by columns instead of rows) and pairs piece | count 
 piece, bits 0-2 how many more), 121 squares in all. The table at 0x6D56 holds a pointer every five rounds; the
 first one is 0xD5F8, the copy in RAM of rounds 1-5, which is why the editor can replace them
 (see [The editor](THE-EDITOR.html)).
+
+## How a round is drawn
+
+The same steps as the cartridge, in `tools/pinta_ronda.py`:
+
+1. **The frame** (0x699C): the brick border, the score column and its words (TOP, 1UP, POWER, ROUND, or TIME in
+   the BONUS rooms).
+2. **Two layers** (0x99E0): each of the 121 square codes is looked up in the piece table at 0xAAD7 (28 entries of
+   9 bytes: the code, four tiles for the floor layer and four for the layer above). The hero's and the chest's
+   squares take the empty entry; a chest on a block takes the block.
+3. **The room** (0x6716): the chest first, then both layers square by square: bridges and arrows from the floor;
+   blocks, hearts (0xEC is the heart that gives shots), water (moving water is drawn as still water),
+   snakes, skulls, medusas and dragons from the layer above. The rolling enemies are not drawn in the room: they
+   are sprites. Each piece is four tiles, with the special shapes of 0x65E6 (water, the brick 0x70, the
+   dragons 0xB0, 0xB2, 0xBA...).
+4. **The first turn of the loop** (0x4277): in a BONUS room the dragons wake up at once, since there is no chest to
+   open (0x54D4); a medusa in the hero's row or column opens its eyes (0x4BDC).
+5. **The score column**: the three powers of the round with their number (0x47FD), the round (0x5DAB) and the
+   shots (0x5D8D).
+6. **The sprites**: the hero (0x98 white and 0x80 blue, 0x43F5) and each rolling enemy looking down (table
+   0x650B, 0x5A65). The cartridge writes two sprite tables and swaps them every frame (more than four sprites on
+   a line flicker); the picture uses the one at 0x1B80.
 
 ## Rounds 1-105
 

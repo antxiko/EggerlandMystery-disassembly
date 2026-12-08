@@ -7,7 +7,8 @@ El desensamblado comentado de **Eggerland Mystery** (HAL Laboratory, 1985) para 
 - **100 %** del binario explicado: 17.215 bytes de código y 15.553 de datos con nombre, ni un byte sin asignar.
 - **40,5 %** del listado comentado, 1.087 rutinas y etiquetas, ninguna por debajo del 10 % de comentarios.
 - El listado vuelve a dar el volcado de 32 KB **byte a byte** (`make verify`).
-- Todas las imágenes salen de ejecutar el cartucho en un Z80 escrito en Python (`make imagenes`): las 105 rondas y las 10 salas BONUS tal como las pinta el cartucho, las pantallas y la demostración cotejadas con openMSX, y las seis músicas con su PSG.
+- Las 105 rondas y las 10 salas BONUS se dibujan desde la ROM con los pasos del propio juego (`tools/pinta_ronda.py`), y salen idénticas, carácter a carácter y píxel a píxel, al cartucho ejecutado (`make coteja-rondas`).
+- Las demás pantallas y la demostración salen de ejecutar el cartucho en un Z80 escrito en Python (`make imagenes`), cotejadas con openMSX, y las seis músicas con su PSG.
 - Las rondas 101 a 105, detrás de una palabra especial de diez iconos que dan de uno en uno las salas BONUS que se dejan sin enemigos.
 
 La web: <https://antxiko.github.io/EggerlandMystery-disassembly/es/>

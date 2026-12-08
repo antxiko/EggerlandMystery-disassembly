@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Las imagenes de la web, todas del cartucho ejecutado en nuestro emulador (tools/egg_run.py).
+"""Las imagenes de la web.
 
-  rondas    las 105 rondas y las 10 salas BONUS distintas, cada una como la pinta el cartucho al empezar
-            (0x412C empieza_ronda con 0xC81B / 0xC81C puestos; foto en el bucle 0x4277, el cuadro en que el
-            jugador se ve). Se comprueba que las casillas que deja 0xA824 en 0xC000 son las de egg_formatos.ronda.
+  rondas    las 105 rondas y las 10 salas BONUS distintas, DIBUJADAS desde la ROM por tools/pinta_ronda.py
+            (sin emulador); tools/coteja_rondas.py comprueba que salen iguales a las del cartucho ejecutado
+  claves    la pantalla de la clave tras la sala 1 y la de la palabra especial (cartucho ejecutado)
   pantallas el titulo, el menu, la clave, la ronda elegida, el editor y GAME OVER
   demo      GIF de la demostracion de fabrica (0x4206, ronda 86), jugada por el cartucho
 
-Uso: imagenes.py rondas|pantallas|sprites|demo|todo <carpeta>
+Uso: imagenes.py rondas|claves|pantallas|sprites|demo|todo <carpeta>
 """
 import json
 import os
@@ -42,72 +42,36 @@ def en_pc(g, pc, hacer, siempre=False):
     return lambda: setattr(g, "vigila", antes)
 
 
-def jugador_visible(g):
-    """El cuadro de la media vuelta en que la tabla de atributos que se ve tiene al jugador (dibujo 0x98)."""
-    for _ in range(4):
-        g.un_cuadro()
-        v = g.vdp.vram
-        sat = (g.vdp.regs[5] & 0x7F) * 0x80
-        if any(v[sat + 4 * k] < 192 and v[sat + 4 * k + 2] == 0x98 for k in range(32)):
-            return True
-    return False
-
-
-def mete_iconos(g, iconos):
-    """Cada icono con el cursor de la pantalla de la clave (0xD915 fila, 0xD916 columna; 7 por fila) y el boton."""
-    for ic in iconos:
-        assert g.hasta_pc(guion.CLAVE) == guion.CLAVE
-        g.mem[0xD915] = 3 + 3 * ((ic - 1) // 7)
-        g.mem[0xD916] = 6 + 3 * ((ic - 1) % 7)
-        pulsa(g, ["espacio"]); g.cuadros(3); pulsa(g, []); g.cuadros(3)
-
-
 def rondas(carpeta, hasta=105):
-    """Las rondas en el orden del juego: en el bucle de cada una se marca ronda superada (0xD25B) y el
-    cartucho pasa solo a la siguiente; tras la 5n, la sala BONUS n, y al superarla la pantalla de la
-    clave (0xAE35), que sigue con el boton. Cada foto, en el cuadro en que se ve al jugador."""
+    """Las 105 rondas y las 10 salas BONUS distintas, DIBUJADAS desde la ROM (tools/pinta_ronda.py: el
+    marco, las dos capas de la tabla 0xAAD7, monta_sala 0x6716 y el primer paso del bucle, con los
+    patrones, colores y sprites del cartucho). Sin emulador: tools/coteja_rondas.py comprueba que
+    salen iguales, tabla de nombres y pixeles, a lo que pinta el cartucho ejecutado."""
+    import pinta_ronda
     os.makedirs(carpeta, exist_ok=True)
-    g = guion.partida(0)
-    tras = []
-    quita = en_pc(g, 0x671C, lambda g: tras.append(bytes(g.mem[0xC000:0xC079])), True)
-    hechas = set()
-    while True:
-        assert g.hasta_pc(0x4277) == 0x4277
-        n, s = g.mem[0xC81B], g.mem[0xC81C]
-        cas = F.ronda(ROM, F.direccion_ronda(ROM, n, s))[3]
-        assert tras[-1:] == [bytes(cas)], (n, s)
-        assert jugador_visible(g), (n, s)
-        dire = F.direccion_ronda(ROM, n, s)
-        nombre = "sala_bonus_%02d.png" % s if s else "ronda_%03d.png" % n
-        if not (s and dire in hechas):
-            foto(g).save(os.path.join(carpeta, nombre))
-            print(nombre, g.cuadro)
-        hechas.add(dire)
-        if not s and n >= hasta:
-            break
-        if s:
-            g.mem[0xD268] = 0                    # todos los enemigos de la sala hundidos: se ve el icono
-        g.mem[0xD25B] = 1                        # ronda superada
-        if s:
-            assert g.hasta_pc(0xAE35, 3000) == 0xAE35
-            g.cuadros(30)
-            if s == 1:
-                foto(g).save(os.path.join(carpeta, "..", "clave_tras_sala.png"))
-            pulsa(g, ["espacio"]); g.cuadros(3); pulsa(g, [])
-            r = g.hasta_pc([guion.CLAVE, 0x424A], 3000)
-            if r == guion.CLAVE:
-                # tras la ronda 100 (0x6183): la SPECIAL WORD de 10 iconos, metida por la pantalla
-                g.cuadros(20)
-                foto(g).save(os.path.join(carpeta, "..", "palabra_especial.png"))
-                monta = []
-                quita3 = en_pc(g, 0x424A, lambda g: monta.append(1))
-                mete_iconos(g, F.palabra_especial(ROM))
-                r = 0x424A if monta else g.hasta_pc(0x424A, 3000)
-                quita3()
-        else:
-            r = g.hasta_pc(0x424A, 3000)
-        assert r == 0x424A                       # monta_ronda: la siguiente
-    quita()
+    for n in range(1, hasta + 1):
+        pinta_ronda.imagen(n).save(os.path.join(carpeta, "ronda_%03d.png" % n))
+    vistas = set()
+    for s in range(1, 21):                       # las salas 11-20 repiten las 1-10 (tabla 0x6D80)
+        dire = F.direccion_ronda(ROM, 1, s)
+        if dire not in vistas:
+            pinta_ronda.imagen(1, s).save(os.path.join(carpeta, "sala_bonus_%02d.png" % s))
+        vistas.add(dire)
+    print("rondas", hasta, "salas", len(vistas))
+    return 0
+
+
+def fotos_de_la_clave(carpeta):
+    """La pantalla de la clave tras la sala BONUS 1 y la de la palabra especial tras la ronda 100,
+    del cartucho ejecutado (el mismo recorrido que tools/coteja_rondas.py)."""
+    import coteja_rondas
+
+    def en_clave(g, que):
+        if que == "sala 1":
+            foto(g).save(os.path.join(carpeta, "clave_tras_sala.png"))
+        if que == "palabra":
+            foto(g).save(os.path.join(carpeta, "palabra_especial.png"))
+    coteja_rondas.recorre(lambda g, n, s: None, 105, en_clave)
     return 0
 
 
@@ -308,6 +272,8 @@ def main(argv):
     que, carpeta = argv[0], argv[1]
     if que in ("rondas", "todo"):
         rondas(os.path.join(carpeta, "rondas"), int(argv[2]) if len(argv) > 2 else 105)
+    if que in ("claves", "todo"):
+        fotos_de_la_clave(carpeta)
     if que in ("pantallas", "todo"):
         pantallas(carpeta)
         tiras_claves(carpeta)

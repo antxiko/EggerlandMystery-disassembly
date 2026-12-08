@@ -7,7 +7,8 @@ The commented disassembly of **Eggerland Mystery** (HAL Laboratory, 1985) for MS
 - **100%** of the binary explained: 17,215 bytes of code and 15,553 of named data, not one byte unassigned.
 - **40.5%** of the listing commented, 1,087 routines and labels, none below 10% comments.
 - The listing rebuilds the 32 KB dump **byte for byte** (`make verify`).
-- Every picture comes from running the cartridge on a Z80 written in Python (`make imagenes`): the 105 rounds and the 10 BONUS rooms as the cartridge draws them, the screens and the demo checked against openMSX, and the six tunes against its PSG.
+- The 105 rounds and the 10 BONUS rooms are drawn from the ROM with the game's own steps (`tools/pinta_ronda.py`), and come out identical, tile and pixel, to the running cartridge (`make coteja-rondas`).
+- The other screens and the demo come from running the cartridge on a Z80 written in Python (`make imagenes`), checked against openMSX, and the six tunes against its PSG.
 - Rounds 101 to 105 behind a ten-icon special word, handed out one icon at a time by the BONUS rooms cleared of enemies.
 
 The site: <https://antxiko.github.io/EggerlandMystery-disassembly/>
