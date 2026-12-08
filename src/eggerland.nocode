@@ -1,0 +1,2 @@
+# Zonas que son datos aunque el flujo pudiera caer en ellas.
+0x4000 0x4010   # cabecera AB

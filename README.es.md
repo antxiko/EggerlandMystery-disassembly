@@ -1,0 +1,22 @@
+# Eggerland Mystery - desensamblado comentado
+
+*(Also [in English](README.md).)*
+
+El desensamblado comentado de **Eggerland Mystery** (HAL Laboratory, 1985) para MSX: un cartucho de 32 KB sin mapper con la cabecera en 0x4000.
+
+- **100 %** del binario explicado: 17.215 bytes de código y 15.553 de datos con nombre, ni un byte sin asignar.
+- **40,5 %** del listado comentado, 1.087 rutinas y etiquetas, ninguna por debajo del 10 % de comentarios.
+- El listado vuelve a dar el volcado de 32 KB **byte a byte** (`make verify`).
+- Todas las imágenes salen de ejecutar el cartucho en un Z80 escrito en Python (`make imagenes`): las 105 rondas y las 10 salas BONUS tal como las pinta el cartucho, las pantallas y la demostración cotejadas con openMSX, y las seis músicas con su PSG.
+- Las rondas 101 a 105, detrás de una palabra especial de diez iconos que dan de uno en uno las salas BONUS que se dejan sin enemigos.
+
+La web: <https://antxiko.github.io/EggerlandMystery-disassembly/es/>
+(en inglés: <https://antxiko.github.io/EggerlandMystery-disassembly/>).
+
+## Rehacerlo
+
+La imagen de la ROM no se distribuye. Pon la tuya en la raíz como `eggerland.rom` (el volcado `[!]` de GoodMSX, sha1 `e49f66e8...`) y ejecuta `make`. El detalle, en [POR DENTRO](docs/es/POR-DENTRO.md).
+
+## Legal
+
+El juego es de HAL Laboratory y de sus titulares de derechos. La `LICENSE` cubre solo las herramientas, los comentarios, el análisis y la documentación de aquí. Ver [AVISO-LEGAL.md](AVISO-LEGAL.md).

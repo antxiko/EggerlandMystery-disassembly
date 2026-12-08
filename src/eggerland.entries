@@ -1,0 +1,45 @@
+# Puntos de entrada que el trazado NO puede deducir solo.
+#
+# Cada uno lleva escrito POR QUE hace falta.
+
+# El arranque: la cabecera da INIT en 0x4010.
+0x4010   # INIT
+
+# INIT deja en H.STKE (0xFEDA) "rst 30h / ranura / 0x4037": el BASIC salta ahi al acabar de arrancar.
+0x4037   # H.STKE
+
+# El arranque pone en H.TIMI (0xFD9F) "rst 30h / ranura / 0x6C78": la interrupcion de cada cuadro.
+0x6C78   # H.TIMI
+
+# Tabla de 0x98B0: (codigo de tecla, rutina) hasta un 0; 0x9899 lee CHGET, la busca y salta con jp (hl).
+0x9B8D   # tecla 0x1C (derecha)
+0x9BA0   # tecla 0x1D (izquierda)
+0x9BB3   # tecla 0x1E (arriba)
+0x9BC6   # tecla 0x1F (abajo)
+0x9BD9   # tecla 0x20 (espacio)
+0x9E31   # tecla 0x0C (CLS/HOME)
+0x9E89   # tecla 0x18 (SELECT)
+0x98C9   # tecla 0x1B (ESC)
+
+# Tabla de 0x9F24: (tecla, rutina) hasta un 0, la busca 0x989F (llamada desde 0x9F1F).
+0x9F2E   # tecla 0x1E (arriba)
+0x9F38   # tecla 0x1F (abajo)
+0x9F5A   # tecla 0x0D (RETURN)
+
+# Tabla de 0xA141: (tecla, rutina) hasta un 0, la busca 0x989F (llamada desde 0xA13C).
+0xA151   # tecla 0x1E (arriba)
+0xA163   # tecla 0x1F (abajo)
+0xA197   # tecla 0x1C (derecha)
+0xA1A9   # tecla 0x1D (izquierda)
+0xA2A8   # tecla 0x20 (espacio)
+
+# 0xA59F-0xA7FF: guardar y cargar los niveles del editor. 0xA81B pone la ROM principal (EXPTBL) en la
+# pagina 1 y estas rutinas llaman a las del BASIC (CSAVE/BSAVE): sus destinos por debajo de 0x8000 no son
+# de este cartucho. 0xA812 devuelve el cartucho a la pagina 1.
+!basic 0xA59F 0xA7FF
+
+# H.? (0xFEFD) = "rst 30h / ranura / 0xA7FF" (0xA573): si el BASIC da un error durante la carga o el
+# guardado, vuelve aqui con la pila de 0xD92C.
+0xA7FF   # gancho de error
+# La vuelta de la rutina del BASIC: 0xA5B9 mete 0xA5C5 en la pila antes de saltar a 0x6FD7.
+0xA5C5
