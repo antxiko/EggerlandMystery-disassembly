@@ -108,5 +108,12 @@ player used (see [Curiosities](CURIOSITIES.html)). Before any game, the factory 
 
 [![](imagenes/demo.gif)](imagenes/demo.gif)
 
-The factory demo, played by the cartridge on our emulator frame by frame. In openMSX the hero goes through the
-same squares in each of its 310 turns of the game loop (`tools/coteja_demo.py`).
+The factory demo, played by our own code: the game's routines that the demo goes through (building the room, the
+hero, the eggs, the enemies, the shots, the fire, the score, the end of the round) turned into Python, one frame per
+interrupt (`tools/motor_demo.py`). The only thing it takes from outside the ROM is the Z80's R register, which the
+game reads for its random numbers (the seed at 0x4123 and the serpents turning at 0x5D1C): it depends on how fast
+the CPU runs, so it is measured on the running cartridge (`tools/demo_registro_r.json`). Checked against the
+cartridge on our emulator (`make coteja-demo-rom`): the game's RAM, the whole VRAM and the VDP registers are the same
+at each of the 627 points where the program waits, and of the 3,867 frames only 280 differ: those where the
+cartridge is still drawing the first half of the turn, which our code shows already finished. In openMSX the hero
+goes through the same squares in each of its 310 turns of the game loop (`tools/coteja_demo.py`).

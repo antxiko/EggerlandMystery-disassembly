@@ -98,6 +98,9 @@ sprite drawings and the 16 characters 0xF0-0xFF go through the first one.
 | `tools/pinta_pantallas.py` | the other eleven screens (title, menu, passwords, GAME OVER, editor) drawn from the ROM |
 | `tools/coteja_pantallas_rom.py`, `tests/test_pantallas.py` | those screens against the running cartridge: VRAM and pixels |
 | `tools/coteja_pantallas.py`, `tools/omsx_pantallas.tcl` | the same screens against openMSX's VRAM |
+| `tools/motor_demo.py` | the demo played by the game's routines turned into Python (no emulator) |
+| `tools/coteja_demo_rom.py`, `tests/test_demo.py` | that demo against the running cartridge: RAM, VRAM, VDP and every frame |
+| `tools/sprites_rom.py`, `tests/test_sprites_rom.py` | the characters' sprite pairs and colours read from the code, against those measured |
 | `tools/coteja_demo.py`, `tools/omsx_demo.tcl` | the demo against openMSX, turn by turn |
 | `tools/coteja_psg.py`, `tools/omsx_psg.tcl` | the music against openMSX's PSG |
 | `tests/test_formatos.py` | each decoder against what the running cartridge leaves in VRAM and RAM |

@@ -110,5 +110,13 @@ fábrica: la ronda 86, con 68 bytes de 0x4206.
 
 [![](../imagenes/demo.gif)](../imagenes/demo.gif)
 
-La demostración de fábrica, jugada por el cartucho en nuestro emulador cuadro a cuadro. En openMSX el protagonista
-pasa por las mismas casillas en cada una de sus 310 vueltas del bucle de juego (`tools/coteja_demo.py`).
+La demostración de fábrica, jugada por nuestro propio código: las rutinas del juego por las que pasa la
+demostración (montar la sala, el protagonista, los huevos, los enemigos, los disparos, el fuego, el marcador, el
+final de la ronda) pasadas a Python, un cuadro por interrupción (`tools/motor_demo.py`). Lo único que toma de fuera de
+la ROM es el registro R del Z80, que el juego lee para sus números al azar (la semilla en 0x4123 y el giro de las
+serpientes en 0x5D1C): depende de la velocidad de la CPU, así que se mide en el cartucho ejecutado
+(`tools/demo_registro_r.json`). Cotejada con el cartucho en nuestro emulador (`make coteja-demo-rom`): la RAM del
+juego, la VRAM entera y los registros del VDP son iguales en los 627 puntos en que el programa se pone a esperar, y
+de los 3.867 cuadros solo difieren 280: aquellos en que el cartucho aún está pintando la primera media vuelta, que
+nuestro código enseña ya acabada. En openMSX el protagonista pasa por las mismas casillas en cada una de sus 310
+vueltas del bucle de juego (`tools/coteja_demo.py`).

@@ -5,11 +5,11 @@
             (sin emulador); tools/coteja_rondas.py comprueba que salen iguales a las del cartucho ejecutado
   pantallas el titulo, el menu, la clave, la ronda elegida, GAME OVER, el editor, la clave tras la sala y
             la palabra especial, DIBUJADAS desde la ROM por tools/pinta_pantallas.py (sin emulador)
-  demo      GIF de la demostracion de fabrica (0x4206, ronda 86), jugada por el cartucho
+  demo      GIF de la demostracion de fabrica (0x4206, ronda 86), JUGADA por tools/motor_demo.py (el motor
+            del juego pasado a Python, sin emulador); tools/coteja_demo_rom.py la coteja con el cartucho
 
 Uso: imagenes.py rondas|pantallas|sprites|demo|todo <carpeta>
 """
-import json
 import os
 import sys
 
@@ -139,34 +139,11 @@ def _pinta_dibujo(im, spr, n, tinta, x0, y0):
                 im.putpixel((x0 + px + i, y0 + py), tinta)
 
 
-# Los personajes como salen en pantalla, por la rutina que los pone (tools/sprites_medidos.json: lo que pide cada
-# llamada a sprite_doble/pon_sprite medido con tools/sprites_vistos.py; el fuego y la salida del huevo, del codigo).
-GRUPOS = [
-    ("calavera", ["5BEC"]),
-    ("rodador", ["5B76", "5A21", "5A60"]),
-    ("rayo", ["5553"]),
-    ("fuego", [["0C:8"], ["10:8"], ["14:8"], ["18:8"], ["1C:8"], ["20:8"], ["24:8"], ["28:8"]]),
-    ("huevo", ["4D9D", ["B0:11"], ["B4:11"]]),
-    ("bloque", ["5E12"]),
-    ("disparo", ["5120"]),
-    ("protagonista", ["43FD"]),
-]
-
-
 def grupos_de_personajes():
-    """[(nombre, [[(dibujo, color), ...], ...])]: cada personaje con sus sprites en el orden de la tabla."""
-    medido = json.load(open(os.path.join(AQUI, "sprites_medidos.json"), encoding="utf-8"))
-    sale = []
-    for nombre, fuentes in GRUPOS:
-        lista = []
-        for f in fuentes:
-            claves = sorted(medido["llamadas"][f]) if isinstance(f, str) else ["_".join(f)]
-            for k in claves:
-                capas = [(int(c.split(":")[0], 16), int(c.split(":")[1])) for c in k.split("_")]
-                if capas not in lista:
-                    lista.append(capas)
-        sale.append((nombre, lista))
-    return sale
+    """[(nombre, [[(dibujo, color), ...], ...])]: cada personaje con los dibujos y colores que le pone su rutina,
+    LEIDOS DEL CODIGO por tools/sprites_rom.py (tools/sprites_medidos.json, medido en el emulador, solo coteja)."""
+    import sprites_rom
+    return sprites_rom.grupos()
 
 
 def hoja_personajes(carpeta):
@@ -194,25 +171,16 @@ def hoja_personajes(carpeta):
 
 
 def demo(carpeta, nombre="demo.gif"):
-    """La demostracion de fabrica (0x4206, ronda 86): del titulo sin tocar nada a 0x40DF, y cada cuadro hasta
-    que vuelve al titulo (0xB2DA)."""
+    """La demostracion de fabrica (0x4206, ronda 86) jugada por tools/motor_demo.py: un cuadro por interrupcion,
+    desde la siguiente a la primera vuelta del bucle (0x4277) hasta que vuelve al titulo."""
+    import motor_demo
     os.makedirs(carpeta, exist_ok=True)
-    g = Juego()
-    g.arranca()
-    pulsa(g, [])
-    assert g.hasta_pc(0x40DF, 3000) == 0x40DF
-    assert g.hasta_pc(0x4277) == 0x4277
+    m = motor_demo.demo()
     gif = vdp.Gif()
-    fin = []
-    quita = en_pc(g, 0xB2DA, lambda g: fin.append(1))
-    n = 0
-    while not fin and n < 6000:
-        g.un_cuadro()
-        gif.pon(foto(g))
-        n += 1
-    quita()
+    for v, regs in m.cuadros[1:]:
+        gif.pon(vdp.imagen(v, regs, escala=1))
     gif.guarda(os.path.join(carpeta, nombre))
-    print(nombre, n, "cuadros", len(gif), "imagenes", "ronda", g.mem[0xD2D4])
+    print(nombre, len(m.cuadros) - 1, "cuadros", len(gif), "imagenes", "ronda", m.rb(0xD2D4))
     return 0
 
 
@@ -228,8 +196,8 @@ def main(argv):
         dobles(carpeta, ["titulo", "menu", "clave", "elige_ronda", "game_over", "editor", "editor_cast",
                          "editor_power", "editor_filer", "clave_tras_sala", "palabra_especial"])
     if que in ("sprites", "todo"):
-        medido = json.load(open(os.path.join(AQUI, "sprites_medidos.json"), encoding="utf-8"))
-        hoja_sprites(carpeta, {int(k, 16): v for k, v in medido["colores"].items()})
+        import sprites_rom
+        hoja_sprites(carpeta, sprites_rom.colores())
         hoja_personajes(carpeta)
     if que in ("demo", "todo"):
         demo(carpeta)

@@ -8,7 +8,7 @@ The commented disassembly of **Eggerland Mystery** (HAL Laboratory, 1985) for MS
 - **40.5%** of the listing commented, 1,087 routines and labels, none below 10% comments.
 - The listing rebuilds the 32 KB dump **byte for byte** (`make verify`).
 - The 105 rounds and the 10 BONUS rooms are drawn from the ROM with the game's own steps (`tools/pinta_ronda.py`), and come out identical, tile and pixel, to the running cartridge (`make coteja-rondas`).
-- The other eleven screens (title, menu, passwords, GAME OVER, the editor) are also drawn from the ROM (`tools/pinta_pantallas.py`) and checked against the cartridge running on a Z80 written in Python and against openMSX: 0 different pixels. The demo GIF is played by the cartridge on that Z80 and checked against openMSX, and the six tunes against its PSG.
+- The other eleven screens (title, menu, passwords, GAME OVER, the editor) are also drawn from the ROM (`tools/pinta_pantallas.py`) and checked against the cartridge running on a Z80 written in Python and against openMSX: 0 different pixels. The demo GIF is played by the game's routines turned into Python (`tools/motor_demo.py`) and checked against the cartridge and openMSX; the characters' sprite colours are read from the code (`tools/sprites_rom.py`); the six tunes are checked against openMSX's PSG.
 - Rounds 101 to 105 behind a ten-icon special word, handed out one icon at a time by the BONUS rooms cleared of enemies.
 
 The site: <https://antxiko.github.io/EggerlandMystery-disassembly/>

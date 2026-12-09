@@ -44,25 +44,26 @@ PORTADA = {
         claim="Un rompecabezas de 105 rondas: coger todos los corazones de la sala, abrir el cofre y salir, "
               "empujando bloques y convirtiendo a los enemigos en huevos. Diez salas BONUS, una clave cada cinco "
               "rondas, cinco rondas finales tras una palabra especial de diez iconos y un editor para construir "
-              "las tuyas. Todas las im&aacute;genes salen de ejecutarlo.",
+              "las tuyas. Todas las im&aacute;genes las dibuja nuestro c&oacute;digo desde la ROM.",
         ficha=["HAL Laboratory - <b>(c) 1985</b>",
                "Cartucho de <b>32 KB</b> sin mapper (cabecera en 0x4000)",
                "<b>MSX</b>", "Volcado <b>e49f66e8...</b>"],
-        aviso="<b>Aqu&iacute; no hay capturas.</b> Cada imagen sale de <b>ejecutar la ROM</b> en un Z80 escrito en "
-              "Python; las pantallas y la demostraci&oacute;n, cotejadas con openMSX, y las m&uacute;sicas con su "
-              "PSG.",
+        aviso="<b>Aqu&iacute; no hay capturas.</b> Cada imagen la dibuja <b>nuestro propio c&oacute;digo desde la "
+              "ROM</b>, y la demostraci&oacute;n la juegan las rutinas del juego pasadas a Python; el cartucho "
+              "ejecutado en un Z80 escrito en Python y openMSX solo cotejan. Las m&uacute;sicas, cotejadas con el "
+              "PSG de openMSX.",
     ),
     "en": dict(
         titulo="Eggerland Mystery - commented disassembly",
         claim="A 105-round puzzle: take every heart in the room, open the chest and leave, pushing blocks and "
               "turning enemies into eggs. Ten BONUS rooms, a password every five rounds, five final rounds behind a "
-              "ten-icon special word and an editor to build your own. Every picture comes from running it.",
+              "ten-icon special word and an editor to build your own. Every picture is drawn from the ROM by our own code.",
         ficha=["HAL Laboratory - <b>(c) 1985</b>",
                "<b>32 KB</b> cartridge, no mapper (header at 0x4000)",
                "<b>MSX</b>", "Dump <b>e49f66e8...</b>"],
-        aviso="<b>There are no screenshots here.</b> Every picture comes from <b>running the ROM</b> on a Z80 "
-              "written in Python; the screens and the demo, checked against openMSX, and the music against its "
-              "PSG.",
+        aviso="<b>There are no screenshots here.</b> Every picture is drawn <b>from the ROM by our own code</b>, "
+              "and the demo is played by the game's routines turned into Python; the cartridge running on a Z80 "
+              "written in Python and openMSX only check them. The music, checked against openMSX's PSG.",
     ),
 }
 

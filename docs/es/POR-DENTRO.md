@@ -98,6 +98,9 @@ colores, el título y las pantallas de la clave y del game over usan un RLE tamb
 | `tools/pinta_pantallas.py` | las otras once pantallas (título, menú, claves, GAME OVER, editor) dibujadas desde la ROM |
 | `tools/coteja_pantallas_rom.py`, `tests/test_pantallas.py` | esas pantallas contra el cartucho ejecutado: VRAM y píxeles |
 | `tools/coteja_pantallas.py`, `tools/omsx_pantallas.tcl` | las mismas pantallas contra la VRAM de openMSX |
+| `tools/motor_demo.py` | la demostración jugada por las rutinas del juego pasadas a Python (sin emulador) |
+| `tools/coteja_demo_rom.py`, `tests/test_demo.py` | esa demostración contra el cartucho ejecutado: RAM, VRAM, VDP y cada cuadro |
+| `tools/sprites_rom.py`, `tests/test_sprites_rom.py` | las parejas y colores de sprite de los personajes leídos del código, contra los medidos |
 | `tools/coteja_demo.py`, `tools/omsx_demo.tcl` | la demostración contra openMSX, vuelta a vuelta |
 | `tools/coteja_psg.py`, `tools/omsx_psg.tcl` | la música contra el PSG de openMSX |
 | `tests/test_formatos.py` | cada decodificador contra lo que deja el cartucho ejecutado en la VRAM y la RAM |

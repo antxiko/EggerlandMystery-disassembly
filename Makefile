@@ -106,6 +106,11 @@ coteja-rondas: $(ROM)
 coteja-pantallas-rom: $(ROM)
 	$(PYIMG) tools/coteja_pantallas_rom.py
 
+# La demostracion la juega tools/motor_demo.py (el motor del juego en Python); esto la coteja con el
+# cartucho ejecutado: RAM, VRAM y VDP en cada espera, y la imagen de los 3867 cuadros.
+coteja-demo-rom: $(ROM)
+	$(PYIMG) tools/coteja_demo_rom.py
+
 # Las musicas, tocadas por el motor del cartucho (MP3 con lameenc).
 musica: $(ROM)
 	$(PYIMG) tools/musica.py todas docs/audio
@@ -122,4 +127,4 @@ web:
 	$(JEKYLL) build -s docs -d $(WORK)/_site
 	python3 tools/check_enlaces.py $(WORK)/_site
 
-.PHONY: imagenes coteja-rondas coteja-pantallas-rom musica web
+.PHONY: imagenes coteja-rondas coteja-pantallas-rom coteja-demo-rom musica web
